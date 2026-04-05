@@ -1,0 +1,15 @@
+[Unit]
+Description=Cloud Anomaly Ops Monitoring Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cloud-anomaly-ops
+ExecStart=/usr/bin/python3 -m cloud_anomaly.cli agent --output /var/log/cloud-anomaly/agent_metrics.csv --interval 60 --iterations 999999
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
